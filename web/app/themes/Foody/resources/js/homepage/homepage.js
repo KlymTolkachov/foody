@@ -22,29 +22,42 @@ jQuery(document).ready(($) => {
     let feedContainer = $('.page-template-homepage .feed-container .content-container');
     let loader = new FoodyLoader({container:feedContainer});
     loader.attach();
-    foodyAjax({action: 'load_homepage_feed',data:{filter:locationUtils.getQuery('filter')}}, (err, data) => {
+    foodyAjax({
+        action: 'load_homepage_feed',data:{
+            filter:locationUtils.getQuery('filter'),
+            sort:   locationUtils.getQuery('sort') || 'date_desc'
+        }
+    }, (err, data) => {
         loader.detach();
         $(feedContainer).append(data);
         $('#sort-homepage-feed').selectpicker({dropdownAlignRight: true, style: 'foody-select', dropupAuto: false, width: 'fit'});
 
-        // sidebar filter
+/*
+        const defaultSort = locationUtils.getQuery('sort') || 'date_desc';
+        $('#sort-homepage-feed').selectpicker('val', defaultSort);
+        if (!locationUtils.getQuery('sort')) {
+          setTimeout(() => $('#sort-homepage-feed').trigger('change'), 0);
+        }
+*/      
         let filter = new FoodySearchFilter({
-            selector: '.homepage #accordion-foody-filter',
-            grid: '#homepage-feed',
-            cols: 2,
-            searchButton: '.show-recipes',
-            page: '.page-template-homepage',
-            context: 'homepage',
-            contextArgs: [],
+          selector: '.homepage #accordion-foody-filter',
+          grid: '#homepage-feed',
+          cols: 2,
+          searchButton: '.show-recipes',
+          page: '.page-template-homepage',
+          context: 'homepage',
+          contextArgs: [],
         });
 
         // search and filter pager
         let pager = new FoodyContentPaging({
-            context: 'homepage',
-            contextArgs: [],
-            filter: filter,
-            sort: '#sort-homepage-feed'
+          context: 'homepage',
+          contextArgs: [],
+          filter: filter,
+          sort: '#sort-homepage-feed'
         });
+
+        $('#sort-homepage-feed').selectpicker('val', 'date_desc');
     });
 
     if(foodyGlobals.page_template_name === 'homepage') {

@@ -1,1 +1,1 @@
-{"foody-local.co.il":"m1","white-label.co.il":"m3","foody.test":"m1","carine.foody-local.co.il":"m2"}
+{"foody-local.co.il":"m1","white-label.co.il":"m3","foody.test":"m1","carine.foody-local.co.il":"m2","staging.foody.co.il":"m1","":"m1"}

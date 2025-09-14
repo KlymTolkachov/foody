@@ -1300,6 +1300,43 @@ function Unsubscribe_Request() {
 
 add_action('init','Unsubscribe_Request');
 
+
+add_action('pre_get_posts', function ($q) {
+  if (!(defined('DOING_AJAX') && DOING_AJAX)) return;
+  if (!isset($_REQUEST['action']) || $_REQUEST['action'] !== 'load_homepage_feed') return;
+
+  $sort = isset($_REQUEST['sort']) ? sanitize_text_field($_REQUEST['sort']) : 'date_desc';
+
+  $q->set('ignore_sticky_posts', 1);
+
+  switch ($sort) {
+    case 'date_asc':
+      $q->set('orderby', 'date');
+      $q->set('order', 'ASC');
+      break;
+
+    case 'title_asc':
+      $q->set('orderby', 'title');
+      $q->set('order', 'ASC');
+      break;
+
+    case 'title_desc':
+      $q->set('orderby', 'title');
+      $q->set('order', 'DESC');
+      break;
+
+    case 'popular_desc':
+      $q->set('meta_key', 'views');
+      $q->set('orderby', 'meta_value_num');
+      $q->set('order', 'DESC');
+      break;
+
+    default: // date_desc (חדש → ישן)
+      $q->set('orderby', 'date');
+      $q->set('order',   'DESC');
+  }
+}, 99);
+
 $Foody_Verfication = new Foody_Verfication;
 $Foody_Verfication->WPactions();
 

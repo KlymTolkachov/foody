@@ -18,15 +18,16 @@ $posts = $settings['posts'];
 $cols = $settings['cols'];
 $more = $settings['more'];
 $classes = foody_get_array_default($settings, 'classes', []);
+
 $responsive = foody_get_array_default($settings, 'responsive', null);
 $default_sort_options = [
     [
-        'value' => 'popular_desc',
-        'label' => 'פופולארי'
-    ],
-    [
         'value' => 'date_desc',
         'label' => 'חדש לישן'
+    ],
+    [   
+        'value' => 'popular_desc', 
+        'label' => 'פופולארי'
     ],
     [
         'value' => 'date_asc',
@@ -40,7 +41,6 @@ $default_sort_options = [
         'value' => 'title_desc',
         'label' => 'ת-א'
     ],
-    
 ];
 $item_args = foody_get_array_default($settings, 'item_args', []);
 $title_el = foody_get_array_default($template_args, 'title_el', 'h3');
@@ -75,8 +75,11 @@ $title_el = foody_get_array_default($template_args, 'title_el', 'h3');
         $sort_args = [
             'id' => 'sort-' . $id,
             'options' => $options,
-            'placeholder' => 'סדר על פי'
+            'placeholder' => 'סדר על פי',
+            'default' => 'date_desc'
         ];
+        get_template_part('foody-select');
+        set_query_var('template_args', null);
         ?>
 
         <section class="grid-sort col-12 col-lg-6">
