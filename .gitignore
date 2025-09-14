@@ -162,3 +162,4 @@ web/app/ewww
 *.webp
 phpunit.xml
 web/app/themes/Foody/build/version-hash.txt
+/web/app/themes/Foody/build/version-hash.txt
