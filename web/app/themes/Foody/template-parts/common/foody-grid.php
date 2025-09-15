@@ -18,15 +18,14 @@ $posts = $settings['posts'];
 $cols = $settings['cols'];
 $more = $settings['more'];
 $classes = foody_get_array_default($settings, 'classes', []);
-
 $responsive = foody_get_array_default($settings, 'responsive', null);
 $default_sort_options = [
     [
         'value' => 'date_desc',
         'label' => 'חדש לישן'
     ],
-    [   
-        'value' => 'popular_desc', 
+    [
+        'value' => 'popular_desc',
         'label' => 'פופולארי'
     ],
     [
