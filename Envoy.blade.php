@@ -97,6 +97,7 @@ cd ~
 tar -xzf assets-{{ $release }}.tar.gz -C {{ $release_dir }}/{{ $release }}/{{ $theme_dir }}
 sudo rm -rf assets-{{ $release }}.tar.gz
 
+mkdir -p {{ $release_dir }}/{{ $release }}/{{ $theme_dir }}/build/
 mv version-hash.txt {{ $release_dir }}/{{ $release }}/{{ $theme_dir }}/build/
 
 sudo ln -s {{ $release_dir }}/{{ $release }}/{{ $theme_dir }}/inc/plugins/wp-oauth-server {{ $release_dir }}/{{ $release }}/web/app/plugins/wp-oauth-server
